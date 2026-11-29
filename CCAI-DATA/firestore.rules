@@ -1,0 +1,10 @@
+rules_version = '2';
+
+// TEMPORARY: anyone on the internet can read, change and delete everything.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
